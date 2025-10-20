@@ -4,19 +4,35 @@ import viteLogo from '/vite.svg'
 import './App.css'
 
 function App() {
+  const [color, setColor] = useState("white");
+  const [r, setR] = useState(0);
+  const [g, setG] = useState(0);
+  const [b, setB] = useState(0);
 
-const [color, setColor] = useState(""); // initial body color
 
+  useEffect(() => {
+    setR(Math.floor(Math.random() * 256));
+    setG(Math.floor(Math.random() * 256));
+    setB(Math.floor(Math.random() * 256));
+  },[]);
+
+
+  useEffect(() => {
+      setInterval(() => {
+      setR(prevR=>(prevR+1)%256);
+      setG(prevG=>(prevG+1)%256);
+      setB(prevB=>(prevB+1)%256);
+    }, 500); 
+  }, []);
   
-    document.body.style.backgroundColor = color;
- 
 
-  return (
-    <div style={{ padding: "20px" }}>
-      <button onClick={() => setColor(perv=>(perv==="red"?"blue":"red"))} 
-      style={{ background:color==="red"?"blue":"red", borderRadius:'20px'}}>Change to {color}</button>
-    </div>
-  );
+useEffect(() => {
+  
+  setColor(`rgb(${r}, ${g}, ${b})`);
+  document.body.style.backgroundColor = color;
+}, [r, g, b]);
+
+  return <h1>The background is {color}</h1>;
 }
 
 
